@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amor que no Caduca 🐾</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Nunito:wght@400;600;700;800;900&family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #0D0B1A;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* Fondo animado con huellas */
+.paws-bg {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.paw-float {
+  position: absolute;
+  font-size: 32px;
+  opacity: 0.07;
+  animation: floatPaw linear infinite;
+}
+@keyframes floatPaw {
+  0%   { transform: translateY(110vh) rotate(0deg); opacity:0; }
+  10%  { opacity: 0.07; }
+  90%  { opacity: 0.07; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity:0; }
+}
+
+/* Glow de fondo */
+body::before {
+  content:'';
+  position:fixed; inset:0;
+  background:
+    radial-gradient(ellipse 500px 400px at 15% 25%, rgba(224,127,170,0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 500px 400px at 85% 75%, rgba(155,114,207,0.14) 0%, transparent 70%);
+  pointer-events:none;
+}
+
+/* VENTANA */
+.window {
+  width: 420px;
+  border-radius: 22px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(224,127,170,0.2);
+  position: relative; z-index:1;
+  animation: popIn 0.7s cubic-bezier(0.34,1.56,0.64,1) both;
+}
+@keyframes popIn {
+  from { opacity:0; transform:scale(0.82) translateY(40px); }
+  to   { opacity:1; transform:scale(1) translateY(0); }
+}
+
+.titlebar {
+  background: #13102A;
+  padding: 10px 16px;
+  display: flex; align-items: center; gap: 8px;
+  border-bottom: 1px solid rgba(224,127,170,0.15);
+}
+.dot { width:11px; height:11px; border-radius:50%; }
+.dot.r{background:#F46BC3;} .dot.y{background:#FFE0A0;} .dot.g{background:#90EE90;}
+.tbar-txt { color:rgba(255,255,255,0.35); font-size:11px; font-weight:700; margin-left:6px; letter-spacing:1px; }
+
+.app { background: #110E24; }
+
+/* ── HEADER CON NOMBRE GRANDE ── */
+.app-header {
+  padding: 20px 22px 14px;
+  background: linear-gradient(180deg, #1C1836 0%, transparent 100%);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+.logo-block { display:flex; flex-direction:column; gap:2px; }
+
+.logo-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  background: linear-gradient(135deg, #F46BC3 0%, #C084E8 50%, #9B72CF 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 12px rgba(244,107,195,0.4));
+  letter-spacing: -0.5px;
+}
+.logo-slogan {
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.45);
+  margin-top: 3px;
+}
+.logo-slogan span { color: #F46BC3; }
+
+.card-num {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 20px;
+  padding: 5px 12px;
+  color: rgba(255,255,255,0.5);
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+/* ── STATS ── */
+.stats-bar {
+  display: flex; gap: 8px;
+  padding: 0 20px 12px;
+}
+.stat {
+  flex:1;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 12px;
+  padding: 8px 6px;
+  text-align: center;
+}
+.stat-num { font-size:18px; font-weight:900; display:block; line-height:1; }
+.stat-lbl { font-size:9px; font-weight:800; letter-spacing:1px; text-transform:uppercase; color:rgba(255,255,255,0.35); margin-top:3px; display:block; }
+.stat.a .stat-num{color:#C084E8;} .stat.p .stat-num{color:#F46BC3;} .stat.q .stat-num{color:rgba(255,255,255,0.6);}
+
+/* ── PROGRESO ── */
+.progress { display:flex; gap:5px; justify-content:center; padding:0 20px 14px; }
+.pdot { width:7px; height:7px; border-radius:50%; background:rgba(255,255,255,0.1); transition:all 0.3s; }
+.pdot.done { background:#9B72CF; }
+.pdot.active { background:#F46BC3; width:20px; border-radius:4px; }
+
+/* ── TARJETA ── */
+.card {
+  margin: 0 16px 10px;
+  border-radius: 20px;
+  overflow: hidden;
+  background: #1C1836;
+  border: 1px solid rgba(224,127,170,0.25);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.05);
+  transition: transform 0.3s;
+  cursor: pointer;
+}
+.card:hover { transform: translateY(-2px); }
+
+/* Foto grande */
+.card-photo {
+  position: relative;
+  width:100%; height:210px;
+  background: linear-gradient(135deg, #1E1A38, #221E40);
+  display:flex; align-items:center; justify-content:center;
+  font-size:90px;
+  position:relative; overflow:hidden;
+}
+.card-photo::after {
+  content:'';
+  position:absolute; bottom:0; left:0; right:0; height:110px;
+  background: linear-gradient(to top, #1C1836 0%, transparent 100%);
+}
+
+/* Nombre encima de la foto */
+.name-overlay {
+  position:absolute; bottom:0; left:0; right:0;
+  padding:14px 16px 12px;
+  z-index:2;
+}
+.mascota-name {
+  font-family: 'Playfair Display', serif;
+  font-size: 28px;
+  font-weight: 900;
+  color: white;
+  text-shadow: 0 2px 12px rgba(0,0,0,0.6);
+  line-height: 1;
+}
+.mascota-age {
+  display:inline-block;
+  background: rgba(244,107,195,0.35);
+  border: 1px solid rgba(244,107,195,0.6);
+  color: #FFB3D9;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 20px;
+  margin-left: 8px;
+  vertical-align: middle;
+}
+
+/* Info — raza y personalidad con fondo propio */
+.card-info { padding: 10px 16px 14px; }
+
+.raza-box {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: rgba(155,114,207,0.18);
+  border: 1px solid rgba(155,114,207,0.35);
+  border-radius: 10px;
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+.raza-icon { font-size: 16px; }
+.raza-text {
+  font-size: 13px;
+  font-weight: 800;
+  color: #D4AAFF;   /* lila claro muy visible */
+  letter-spacing: 0.3px;
+}
+
+.pers-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  background: rgba(244,107,195,0.1);
+  border: 1px solid rgba(244,107,195,0.25);
+  border-radius: 10px;
+  padding: 8px 12px;
+}
+.pers-icon { font-size: 15px; flex-shrink:0; margin-top:1px; }
+.pers-text {
+  font-size: 12px;
+  font-weight: 700;
+  color: #FFD6EC;   /* rosa claro muy visible */
+  line-height: 1.5;
+}
+
+/* ── MENSAJE ── */
+.msg {
+  text-align:center;
+  font-size:13px; font-weight:800;
+  padding: 4px 20px;
+  min-height:24px;
+  animation: fadeMsg 0.3s ease;
+}
+@keyframes fadeMsg { from{opacity:0;transform:translateY(4px)} to{opacity:1;transform:translateY(0)} }
+
+/* ── BOTONES ── */
+.buttons {
+  display:flex; gap:10px;
+  padding: 4px 16px 20px;
+  align-items:center;
+}
+.btn {
+  border:none; cursor:pointer;
+  font-family:'Nunito',sans-serif;
+  font-weight:800;
+  border-radius:14px;
+  transition:all 0.2s;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+}
+
+/* Botón ATRÁS — en texto, que se note */
+.btn-back {
+  height:52px; width:90px;
+  flex-shrink:0;
+  background: rgba(155,114,207,0.15);
+  border: 1.5px solid rgba(155,114,207,0.45) !important;
+  color: #D4AAFF;
+  font-size: 12px;
+  letter-spacing: 0.5px;
+  flex-direction: column;
+  gap: 2px;
+}
+.btn-back:hover { background:rgba(155,114,207,0.28); }
+.btn-back:disabled { opacity:0.3; cursor:not-allowed; }
+.btn-back-icon { font-size:14px; }
+.btn-back-txt  { font-size:10px; font-weight:900; letter-spacing:1px; }
+
+.btn-pasar {
+  flex:1; height:52px;
+  background: rgba(244,107,195,0.1);
+  border: 1.5px solid rgba(244,107,195,0.4) !important;
+  color: #F46BC3;
+  font-size:14px;
+}
+.btn-pasar:hover { background:rgba(244,107,195,0.22); transform:scale(1.03); }
+
+.btn-adoptar {
+  flex:1; height:52px;
+  background: linear-gradient(135deg, #E07FAA, #9B72CF);
+  color:white; font-size:14px;
+  box-shadow: 0 6px 22px rgba(224,127,170,0.35);
+}
+.btn-adoptar:hover { transform:scale(1.03); box-shadow:0 8px 28px rgba(224,127,170,0.5); }
+
+/* swipe */
+.card.liked { animation: swR 0.4s ease forwards; }
+.card.noped { animation: swL 0.4s ease forwards; }
+@keyframes swR { to{transform:translateX(130%) rotate(15deg);opacity:0;} }
+@keyframes swL { to{transform:translateX(-130%) rotate(-15deg);opacity:0;} }
+
+/* pantalla final */
+.final {
+  padding:28px 22px;
+  text-align:center;
+  background:#110E24;
+  min-height:500px;
+}
+.final-title {
+  font-family:'Playfair Display',serif;
+  font-size:24px; font-weight:900;
+  background:linear-gradient(135deg,#F46BC3,#9B72CF);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+  margin-bottom:4px;
+}
+.final-sub { color:rgba(255,255,255,0.4); font-size:12px; margin-bottom:18px; }
+.adopted-list { text-align:left; margin-bottom:16px; }
+.adopted-item {
+  display:flex; align-items:center; gap:10px;
+  padding:10px 14px;
+  background:rgba(155,114,207,0.1);
+  border:1px solid rgba(155,114,207,0.2);
+  border-radius:12px;
+  margin-bottom:8px;
+}
+.adopted-emoji { font-size:24px; }
+.adopted-name { color:white; font-weight:800; font-size:13px; }
+.adopted-raza { color:#D4AAFF; font-size:11px; }
+.btn-restart {
+  width:100%; height:50px;
+  background:linear-gradient(135deg,#E07FAA,#9B72CF);
+  color:white; border:none; border-radius:14px;
+  font-family:'Nunito',sans-serif;
+  font-size:14px; font-weight:800; cursor:pointer;
+}
+.btn-restart:hover { opacity:0.9; }
+</style>
+</head>
+<body>
+
+<!-- Huellas flotantes -->
+<div class="paws-bg" id="pawsBg"></div>
+
+<div class="window" id="window">
+  <div class="titlebar">
+    <div class="dot r"></div><div class="dot y"></div><div class="dot g"></div>
+    <span class="tbar-txt">Amor que no Caduca 🐾</span>
+  </div>
+  <div class="app" id="appContent">
+
+    <!-- HEADER -->
+    <div class="app-header">
+      <div class="logo-block">
+        <div class="logo-name">Amor que no Caduca</div>
+        <div class="logo-slogan">
+          <span>Adopta</span> · <span>Ama</span> · <span>Cuida</span>
+        </div>
+      </div>
+      <div class="card-num" id="cardNum">1 / 10</div>
+    </div>
+
+    <!-- STATS -->
+    <div class="stats-bar">
+      <div class="stat a"><span class="stat-num" id="sA">0</span><span class="stat-lbl">💜 Adoptadas</span></div>
+      <div class="stat p"><span class="stat-num" id="sP">0</span><span class="stat-lbl">💔 Pasadas</span></div>
+      <div class="stat q"><span class="stat-num" id="sQ">10</span><span class="stat-lbl">📋 Quedan</span></div>
+    </div>
+
+    <!-- PROGRESO -->
+    <div class="progress" id="prog"></div>
+
+    <!-- TARJETA -->
+    <div class="card" id="card">
+      <div class="card-photo" id="cPhoto">
+        <img id="cFoto" src="" alt="" style="position:absolute;top:0;left:0;width:100%;height:100%;object-fit:cover;object-position:center top;border-radius:18px 18px 0 0;display:none;z-index:0;">
+        <span id="cEmoji" style="position:relative;z-index:1;">🐶</span>
+        <div class="name-overlay">
+          <span class="mascota-name" id="cName">Mei</span>
+          <span class="mascota-age"  id="cAge">2 años</span>
+        </div>
+      </div>
+      <div class="card-info">
+        <div class="raza-box">
+          <span class="raza-icon">🐾</span>
+          <span class="raza-text" id="cRaza">Chihuahua mix</span>
+        </div>
+        <div class="pers-box">
+          <span class="pers-icon">✨</span>
+          <span class="pers-text" id="cPers">Le encanta la ropa y los paseos 👗</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- MENSAJE -->
+    <div class="msg" id="msg"></div>
+
+    <!-- BOTONES -->
+    <div class="buttons">
+      <button class="btn btn-back" id="btnBack" onclick="atras()" disabled>
+        <span class="btn-back-icon">⬅</span>
+        <span class="btn-back-txt">ATRÁS</span>
+      </button>
+      <button class="btn btn-pasar"   onclick="pasar()">💔  Pasar</button>
+      <button class="btn btn-adoptar" onclick="adoptar()">💜  Adoptar</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+const mascotas = [
+  {e:"🐶",n:"Mei",    a:"2 años",  r:"Chihuahua mix",          p:"Le encanta la ropa y los paseos 👗",          f:"fotos_mascotas/mei.jpg"},
+  {e:"🐶",n:"Lucas",  a:"3 años",  r:"Mestizo juguetón",        p:"Adora correr y explorar el jardín 🌿",         f:"fotos_mascotas/lucas.jpg"},
+  {e:"🐶",n:"Luna",   a:"1 año",   r:"Caniche toy",             p:"Fashionista y muy sociable 🌸",                f:"fotos_mascotas/luna.jpg"},
+  {e:"🐾",n:"Morita", a:"2 años",  r:"Perrito y gatito amigos", p:"Inseparables, buscan hogar juntos 💕",         f:"fotos_mascotas/morita.jpg"},
+  {e:"🐱",n:"Niko",   a:"4 años",  r:"Gato naranja doméstico",  p:"Relajado, ama dormir al sol 😸",              f:"fotos_mascotas/niko.jpg"},
+  {e:"🐶",n:"Oso",    a:"3 años",  r:"Bichón mix",              p:"Muy obediente y cariñoso 🧡",                 f:"fotos_mascotas/oso.jpg"},
+  {e:"🐶",n:"Bruno",  a:"8 meses", r:"Golden Retriever",        p:"Juguetón y lleno de energía 🎾",              f:"fotos_mascotas/bruno.jpg"},
+  {e:"🐱",n:"Mochi",  a:"1 año",   r:"Gato angora blanco",      p:"Esponjoso y muy tranquilo 🤍",                f:"fotos_mascotas/mochi.jpg"},
+  {e:"🐰",n:"Coco",   a:"6 meses", r:"Conejo mini lop",         p:"Saltarina y muy curiosa 🌼",                  f:"fotos_mascotas/coco.jpg"},
+  {e:"🐶",n:"Rocky",  a:"2 años",  r:"Husky siberiano",         p:"Aventurero y leal, ama la nieve ❄️",          f:"fotos_mascotas/rocky.jpg"},
+];
+
+let idx=0, adopt=0, pass=0, hist=[];
+
+// Huellas flotantes
+const bg=document.getElementById('pawsBg');
+for(let i=0;i<25;i++){
+  const s=document.createElement('span');
+  s.className='paw-float';
+  s.textContent='🐾';
+  const dur=12+Math.random()*18;
+  s.style.cssText=`left:${Math.random()*100}%;font-size:${18+Math.random()*30}px;animation-duration:${dur}s;animation-delay:${Math.random()*-dur}s;`;
+  bg.appendChild(s);
+}
+
+// Puntos de progreso
+const prog=document.getElementById('prog');
+for(let i=0;i<mascotas.length;i++){
+  const d=document.createElement('div');
+  d.className='pdot'+(i===0?' active':'');
+  d.id='pd'+i;
+  prog.appendChild(d);
+}
+
+function render(){
+  if(idx>=mascotas.length){showFinal();return;}
+  const m=mascotas[idx];
+  // Foto real o emoji
+  const foto=document.getElementById('cFoto');
+  const emojiEl=document.getElementById('cEmoji');
+  if(m.f){
+    foto.src=m.f;
+    foto.style.display='block';
+    emojiEl.style.display='none';
+  } else {
+    foto.style.display='none';
+    emojiEl.style.display='block';
+    emojiEl.textContent=m.e;
+  }
+  foto.onerror=function(){foto.style.display='none';emojiEl.style.display='block';emojiEl.textContent=m.e;};
+  document.getElementById('cName').textContent=m.n;
+  document.getElementById('cAge').textContent=m.a;
+  document.getElementById('cRaza').textContent=m.r;
+  document.getElementById('cPers').textContent=m.p;
+  document.getElementById('cardNum').textContent=(idx+1)+' / '+mascotas.length;
+  document.getElementById('sA').textContent=adopt;
+  document.getElementById('sP').textContent=pass;
+  document.getElementById('sQ').textContent=Math.max(0,mascotas.length-idx);
+  for(let i=0;i<mascotas.length;i++){
+    const d=document.getElementById('pd'+i);
+    d.className='pdot'+(i<idx?' done':i===idx?' active':'');
+  }
+  const b=document.getElementById('btnBack');
+  b.disabled=idx===0;
+  b.style.opacity=idx===0?'0.3':'1';
+  document.getElementById('card').className='card';
+  document.getElementById('msg').textContent='';
+}
+
+function msg(t,c){const m=document.getElementById('msg');m.textContent=t;m.style.color=c;m.className='msg';}
+
+function adoptar(){
+  if(idx>=mascotas.length)return;
+  hist.push({a:'a',i:idx,m:mascotas[idx]});
+  msg('💜 ¡Adoptaste a '+mascotas[idx].n+'!','#C084E8');
+  document.getElementById('card').classList.add('liked');
+  adopt++;idx++;
+  setTimeout(render,420);
+}
+function pasar(){
+  if(idx>=mascotas.length)return;
+  hist.push({a:'p',i:idx});
+  msg('💔 Pasaste a '+mascotas[idx].n+'...','#F46BC3');
+  document.getElementById('card').classList.add('noped');
+  pass++;idx++;
+  setTimeout(render,420);
+}
+function atras(){
+  if(!hist.length)return;
+  const u=hist.pop();
+  if(u.a==='a')adopt=Math.max(0,adopt-1);
+  else pass=Math.max(0,pass-1);
+  idx=u.i;
+  render();
+  msg('⬅  Regresaste a la anterior','#D4AAFF');
+}
+
+function showFinal(){
+  const adoptadas=hist.filter(h=>h.a==='a');
+  document.getElementById('appContent').innerHTML=`
+    <div class="final">
+      <div style="font-size:50px;margin-bottom:10px;">🎉</div>
+      <div class="final-title">¡Revisaste todo!</div>
+      <div class="final-sub">Adoptaste ${adoptadas.length} de ${mascotas.length} mascotas 💕</div>
+      <div class="adopted-list">
+        ${adoptadas.length===0
+          ? '<div style="color:rgba(255,255,255,0.35);text-align:center;padding:20px;font-size:13px;">No adoptaste ninguna esta vez 😢</div>'
+          : adoptadas.map(h=>`
+            <div class="adopted-item">
+              <span class="adopted-emoji">${h.m.e}</span>
+              <div>
+                <div class="adopted-name">${h.m.n} 💜</div>
+                <div class="adopted-raza">🐾 ${h.m.r} · 📅 ${h.m.a}</div>
+              </div>
+            </div>`).join('')}
+      </div>
+      <button class="btn-restart" onclick="location.reload()">🔄  Volver a empezar</button>
+    </div>`;
+}
+
+render();
+</script>
+</body>
+</html>
